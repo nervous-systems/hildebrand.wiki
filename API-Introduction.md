@@ -38,3 +38,7 @@ All of the basic functions in [[hildebrand.core]] return a channel containing no
  - `:conditional-failed` (precondition failure prevented a conditional write from succeeding)
 
 The paged functions in [[hildebrand.page]] return channels comprised of multiple individual maps.  Errors, when they occur, will be placed on the output channel alongside the successful results, in the same format as above.
+
+## Names
+
+Hildebrand uses the type names `:string`, `:number`, `:list`, `:binary`, `:number-set`, `:string-set`, `:binary-set`, `:map`, `:null` and `:boolean`, rather than Dynamo's abbreviations.
