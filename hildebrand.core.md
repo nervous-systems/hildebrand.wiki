@@ -24,6 +24,7 @@
    :throughput {:read 1 :write 1}})
 
 (create-table!
+ creds
  {:table :games
   :throughput {:read 1 :write 1}
   :attrs {:user-id :string :game-title :string :timestamp :number}
