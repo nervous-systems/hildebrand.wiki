@@ -22,6 +22,8 @@ In the rare cases when it's necessary, explicitly distinguishing attribute paths
 from literal vectors can be done with the `#hildebrand/path` and
 `#hildebrand/literal` reader tags (or by applying metadata).
 
+### Examples
+
 ```clojure
 [:and
  [:<= [:age] 34]
