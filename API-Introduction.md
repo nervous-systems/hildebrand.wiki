@@ -28,7 +28,7 @@ collections modified by the operation.
 
 #### `:when`
 
-See [[Conditional Operations]]
+See [[Conditional Operations]].
 
 ## Output
 
