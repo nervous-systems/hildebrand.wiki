@@ -42,3 +42,24 @@ The paged functions in [[hildebrand.page]] return channels comprised of multiple
 ## Names
 
 Hildebrand uses the type names `:string`, `:number`, `:list`, `:binary`, `:number-set`, `:string-set`, `:binary-set`, `:map`, `:null` and `:boolean`, rather than Dynamo's abbreviations.
+
+## Types
+
+### Numbers
+
+Dynamo is unable to represent numbers with more than 38 digits of precision.  An
+error will be thrown client-side if an attempt is made to insert an
+unrepresentable number.
+
+In Clojure, all numbers retrieved from Dynamo will be represented as either
+`BigInteger` or `BigDecimal`, and can be inserted as any common numeric type
+(`Long`, `Double`, `Integer`, `Float`, `BigInteger`, `BigDecimal`).
+
+In Node/Clojurescript, [bignumber.js](https://github.com/MikeMcl/bignumber.js/)
+is used for wrapping numbers pulled out of Dynamo.  To adjust for the
+awkwardness of comparing these with their input values, Javascript `Number`
+instances are used for integer values having <= 15 digits of precision.  I'm
+open-minded about other approaches.
+
+### Strings
+
