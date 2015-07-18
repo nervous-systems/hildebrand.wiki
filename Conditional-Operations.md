@@ -1,6 +1,4 @@
-
-`:when` is a nest of vectors, describing conditions which are required to hold
-for the put operation to succeed.  In addition to `:and`, `:or` & `:not`, the
+`put-item!` and `update-item!` accept a `:when` option, consisting of a nest of vectors, describing conditions which are required to hold for the operation to succeed.  In addition to `:and`, `:or` & `:not`, the
 supported operations are:
 
  - `[:begins-with path substring]`
@@ -12,7 +10,7 @@ supported operations are:
 
 ### Paths
 
-Paths are vectors describing locations within an item --- a top-level attribute
+Paths are vectors describing locations within an item - a top-level attribute
 `[:attr]`, or nested value `[:attr :key]`, `[:list-attr 0 :list-key 2]`.
 
 Generally, the operators will interpret a vector passed as the first argument to
