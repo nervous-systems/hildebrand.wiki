@@ -1,4 +1,4 @@
-## [create-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
+# [create-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 ```clojure
 (create-table! creds table-spec)
@@ -7,7 +7,7 @@
  - The returned channel will contain a single map representing the created, or
    creating table
 
-### Examples
+## Examples
 
 
 
@@ -37,7 +37,7 @@
 ```
 
 
-## [get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)
+# [get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)
 
 ```clojure
 (get-item!
@@ -53,7 +53,7 @@ Dynamo's [extensive list of reserved
 words](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html).
  - The resulting channel will hold either a single map, or nothing.
 
-### Example
+## Examples
 
 ```clojure
 (put-item!
@@ -67,20 +67,21 @@ words](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedW
 ```
 (`name` is reserved, hence the hash)
 
-## [put-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
+# [put-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
 
 ```clojure
 (put-item!
   creds
   table-name
   {attr ...}
-  {:when [op arg ...]
+  {:when condition
    :return :none})
 ```
 
  - Valid values for `:return` are `:none` and `:all-old`.  Default is `:none`.
+ - See [[Conditional Operations]]
 
-### Examples
+## Examples
 
 ```clojure
 (put-item!
@@ -93,7 +94,7 @@ words](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedW
   :ingredients {"onion" 2 "tomato" 3 "chili" 2}})
 ```
 
-## [update-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html)
+# [update-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html)
 
 ```clojure
 (update-item!
@@ -110,9 +111,10 @@ words](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedW
 `:updated-old`, `:updated-new` and `:none`.
  - The returned channel will contain no value by default.  If `:return` is
 other-than `:none`, the channel will contain a single map value.
- - The semantics of `:when` are identical to `put-item!`
+ - See [[Conditional Operations]]
 
-### Update Map
+
+## Update Map
 
 `update-map` is a nested map describing locations within the item, and
 specifying operations we'd like to perform on them.  Supported operations:
@@ -144,7 +146,7 @@ interpreted as a path on the same item, rather than a literal vector.
 {:top-level {1 [:set #hildebrand/path [:name]]}}
 ```
 
-### Examples
+## Examples
 
 ```clojure
 (update-item!
