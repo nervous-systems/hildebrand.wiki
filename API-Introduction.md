@@ -6,7 +6,7 @@ Most of the functions in [[hildebrand.core]] correspond directly to their Dynamo
 
 ## Input
 
-`creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map typically containing `:access-key` and `:secret-key`, though optionally `:token` (for time-delimited credentials) and `:region` (e.g. "us-west-1").
+`creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map typically containing `:access-key` and `:secret-key`, and, optionally `:token` (for time-delimited credentials) and `:region` (e.g. "us-west-1").
 
 After creds, each function accepts zero or more operation-specific top level arguments (e.g. table name, key
 specification, etc.) in addition to the final argument - a map of keywords to
