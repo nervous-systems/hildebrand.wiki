@@ -1,4 +1,4 @@
-## [create-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
+# [create-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 ```clojure
 (create-table! creds table-spec)
