@@ -4,11 +4,10 @@
 (create-table! creds table-spec)
 ```
 
- - The returned channel will contain a single map representing the created, or
-   creating table
+ - The returned channel will contain a single map representing the created
+   table, having a `:table-status` key.
 
 ## Examples
-
 
 
 ```clojure
@@ -36,6 +35,63 @@
    [create-global-index]}})
 ```
 
+# [list-tables!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ListTables.html)
+
+```clojure
+(list-tables!
+ creds
+ {:limit limit
+  :start-table table-name})
+```
+
+ - Returned channel contains a vector of keywords, having a metadata key
+   `:start-table` (suitable for passing back in for subsequent requests).
+ - Dynamo restricts `:limit` to 100.
+
+# [describe-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html)
+
+```clojure
+(describe-table! creds table-name)
+```
+
+ - Returned channel contains a map, similar to those accepted & returned by `create-table!`
+
+# [delete-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html)
+
+```clojure
+(delete-table! creds table-name)
+```
+
+ - Returned channel contains a map, describing the table at deletion time.
+
+# ensure-table! (utility)
+
+```clojure
+(ensure-table! creds table-spec)
+```
+
+ - If a table with the given name doesn't exist, a `create-table!` will be
+issued.
+ - The returned channel will close only when the status of the table is
+:active` - i.e. unlike `create-table!`, the table will be ready for use.
+
+# [update-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html)
+
+```clojure
+(update-table! creds table-name update-spec)
+```
+
+ - Returned channel contains a map describing the updated table.
+ - Valid keys in update-spec are `:indexes`, `:stream-specification`, `:attrs` and `:throughput`.
+
+## Example update-specs
+
+```clojure
+{:stream-specification {:stream-enabled true :stream-view-type :new-and-old-images}}
+{:indexes [[:delete {:name :my-global-index}]
+           [:create {:name :better-global-index
+                     ...}]]}
+```
 
 # [get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)
 
@@ -160,3 +216,18 @@ interpreted as a path on the same item, rather than a literal vector.
           [:< [:ingredients :onion] [:ingredients :tomato]]
           [:contains [:allergens] "clove"]]})
 ```
+
+# [delete-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html)
+
+```clojure
+(delete-item!
+ creds
+ table-name
+ {hash-key-attr ... [range-key-attr ...]}
+ {:when condition
+  :return :none})
+```
+
+ - Valid values for `:return` are `:none` and `:all-old`
+ - Returned channel will be empty, unless `:return` is set to `:all-old`, in which case it will contain a single map.
+ - See [[Conditional Operations]]
