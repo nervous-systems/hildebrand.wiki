@@ -82,7 +82,8 @@
 ## Examples
 
 ```clojure
-(let [{:keys [in-chan error-chan]} (batching-writes creds {:table :characters})]
+(let [{:keys [in-chan error-chan]}
+      (batching-writes creds {:table :characters})]
   (go-loop []
     (when-let [error (<! error-chan)]
       (when (-> error ex-data :type (= :unprocessed-items))
