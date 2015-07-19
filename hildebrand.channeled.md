@@ -4,14 +4,14 @@
 (query! creds table-name where dynamo-opts & [page-opts])
 ```
 
-- `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`.
- - In addition to comparison operators, `:begins-with` and `:between` are supported.
- - As per Dynamo, there must be at least a hash-key constraint, which is required to be a simple equality check.
-- `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit`, `:filter`, `:select`, `:project`, `:sort`, `:index`.
- - See [[Conditional Operations]] for `:filter` syntax.
-- `page-opts` is an optional map having `:chan` (output channel) and `:maximum` keys.
-- Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required.
-- Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.  The channel will close once the query is exhausted, or on error.  Any errors will be written to the channel (as an `ExceptionInfo` instance) prior to closing.
+- `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`
+ - In addition to comparison operators, `:begins-with` and `:between` are supported
+ - As per Dynamo, there must be at least a hash-key constraint, which is required to be a simple equality check
+- `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit`, `:filter`, `:select`, `:project`, `:sort`, `:index`
+ - See [[Conditional Operations]] for `:filter` syntax
+- `page-opts` is an optional map having `:chan` (output channel) and `:maximum` keys
+- Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required
+- Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.  The channel will close once the query is exhausted, or on error.  Any errors will be written to the channel (as an `ExceptionInfo` instance) prior to closing
 
 ## Examples
 
@@ -44,8 +44,8 @@
 (scan! creds table-name dynamo-opts & [page-opts])
 ```
 
-- Behaviour very similar to `query!`, above, with no key constraints.
- - Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`.
+- Behaviour very similar to `query!`, above, with no key constraints
+ - Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`
 
 ## Examples
 
@@ -65,19 +65,21 @@
 (batching-puts creds & [{:table table :batch-opts opts}])
 ```
 
-- Returns a map containing `:in-chan` and `:error-chan` keys.
-- Writes to `:in-chan` are batched together before being sent to Dynamo.
- - If `:table` is specified, bare items are expected on `:in-chan`.
- - Otherwise, pairs of `[table-name item]` are expected.
+- Returns a map containing `:in-chan` and `:error-chan` keys
+- Writes to `:in-chan` are batched together before being sent to Dynamo
+ - If `:table` is specified, bare items are expected on `:in-chan`
+ - Otherwise, pairs of `[table-name item]` are expected
 
 ## Batch Options
- - `in-chan` - Input channel, defaults to unbuffered channel
- - `error-chan` - Error output channel, defaults to unbuffered channel, meaning processing of `in-chan` will suspend until the error is consumed.
- - `period-ms`  - The maximum interval to wait after a write to `in-chan`, before sending the current batch to Dynamo.  Defaults to 200ms.
- - `threshold` - The maximum batch size.  Defaults to 25, the maximum Dynamo permits in a single `batch-write-item` request.
+ - `in-chan` Input channel, defaults to unbuffered
+ - `error-chan` Error output channel, defaults to unbuffered
+ - `period-ms`  The maximum interval to wait after a write to `in-chan`, before sending the current batch to Dynamo.  Defaults to 200ms
+ - `threshold`  The maximum batch size.  Defaults to 25, the maximum Dynamo permits in a single `batch-write-item` request
+
+ - In the event of an error, consumption of `in-chan` will pause until the error is accepted by `error-chan`.  This can be modulated by supplying a buffered error channel.
+ - As with `batch-write-item!`, if an error is of `:type` `:unprocessed-items`, the relevant items will be under the error's `:unprocessed` key.
 
 # batching-deletes
-
 
 ```clojure
 (batching-deletes creds & [{:table table :batch-opts opts}])
