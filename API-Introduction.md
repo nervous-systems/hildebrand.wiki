@@ -7,10 +7,25 @@ the Dynamo operations in Hildebrand is as follows:
 (operation-name! creds [top-level-args ...] & [optional])
 ```
 
+`creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map
+typically containing `:access-key` and `:secret-key`, and, optionally `:token`
+(for time-delimited credentials) / `:region` (e.g. "us-west-1").
+
+After creds, each function accepts zero or more operation-specific
+arguments (e.g. table name, key specification, etc.) in addition to the final
+argument - a map of keywords to option values.
+
 If using the library with Clojure, blocking/double-bang versions of each
 `hildebrand.core` function is available, e.g. `update-item!!`, etc.
 
 ## Types
+
+Types are only specified when creating tables or indexes - the rest of the time
+they're inferred from column values.
+
+Hildebrand uses the type names `:string`, `:number`, `:list`, `:binary`,
+`:number-set`, `:string-set`, `:binary-set`, `:map`, `:null` and `:boolean`,
+rather than Dynamo's abbreviations.
 
 ### Numbers
 
@@ -32,38 +47,10 @@ open-minded about other approaches.
 
 In most places where things are being named (tables, attributes, indexes, etc.)
 keywords may be used in place of strings, and will be retrieved as keywords when
-the equivalent representations are being loaded from Dynamo.
+the loaded from Dynamo.
 
-Map keys (i.e. within objects of type `:map`), and members of `:string-set`
+Map keys (i.e. within attributes of type `:map`), and members of `:string-set`
 attributes will be keywordized when retrieved.
-
-## Input
-
-`creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map
-typically containing `:access-key` and `:secret-key`, and, optionally `:token`
-(for time-delimited credentials) / `:region` (e.g. "us-west-1").
-
-After creds, each function accepts zero or more operation-specific
-arguments (e.g. table name, key specification, etc.) in addition to the final
-argument - a map of keywords to option values. Some of these apply to multiple
-functions:
-
-#### `:capacity`
-
-Most functions accept a `:capacity` argument, with valid
-values `:indexes`, `:total` & `:none` --- the latter being the default.  If this
-key is specified, and the top-level response is non-nil, its metadata will
-contain a `:capacity` key.
-
-####  `:metrics`
-
-Similar to `:capacity`, with a value of either `:size`, or `:none`.  If
-specified, will populate the response's metadata with statistics about any
-collections modified by the operation.
-
-#### `:when`, `:filter`
-
-See [[Conditional Operations]].
 
 ## Output
 
@@ -86,9 +73,3 @@ Which will be thrown if a batch operation doesn't entirely complete.
 The paged functions in [[hildebrand.page]] return channels comprised of multiple
 individual maps.  Errors, when they occur, will be placed on the output channel
 alongside the successful results, in the same format as above.
-
-## Names
-
-Hildebrand uses the type names `:string`, `:number`, `:list`, `:binary`,
-`:number-set`, `:string-set`, `:binary-set`, `:map`, `:null` and `:boolean`,
-rather than Dynamo's abbreviations.
