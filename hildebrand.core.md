@@ -1,3 +1,5 @@
+Functions which correspond to single Dynamo operations are linked to the Dynamo API documentation.
+
 # [create-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 ```clojure
@@ -105,7 +107,7 @@
 
  - Returned channel contains a map, describing the table at deletion time.
 
-# ensure-table! (utility)
+# ensure-table!
 
 ```clojure
 (ensure-table! creds table-spec)
@@ -114,7 +116,7 @@
 - If a table with the given name (i.e. the value of `:table` within table-spec)
 doesn't exist, a `create-table!` will be issued.
 - The returned channel will
-close only when the status of the table is :active` - i.e. unlike
+close only when the status of the table is `:active` - i.e. unlike
 `create-table!`, the table will be ready for use.
 
 # [update-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html)
@@ -149,7 +151,7 @@ close only when the status of the table is :active` - i.e. unlike
    :project [:column ...]})
 ```
 
- - See [[Common Options]] for `:project`
+ - See [[Common Options]] for `:project`.
  - The resulting channel will hold either a single map, or nothing.
 
 ## Examples
@@ -177,7 +179,7 @@ close only when the status of the table is :active` - i.e. unlike
 ```
 
  - Valid values for `:return` are `:none` and `:all-old`.  Default is `:none`.
- - See [[Conditional Operations]]
+ - See [[Conditional Operations]].
 
 ## Examples
 
@@ -209,7 +211,7 @@ close only when the status of the table is :active` - i.e. unlike
 `:updated-old`, `:updated-new` and `:none`.
  - The returned channel will contain no value by default.  If `:return` is
 other-than `:none`, the channel will contain a single map value.
- - See [[Conditional Operations]]
+ - See [[Conditional Operations]].
 
 
 ## Update Map
@@ -272,9 +274,9 @@ interpreted as a path on the same item, rather than a literal vector.
 
  - Valid values for `:return` are `:none` and `:all-old`
  - Returned channel will be empty, unless `:return` is set to `:all-old`, in which case it will contain a single map.
- - See [[Conditional Operations]]
+ - See [[Conditional Operations]].
 
-# query-count! (utility)
+# query-count!
 
 ```clojure
 (query-count!
@@ -297,13 +299,10 @@ interpreted as a path on the same item, rather than a literal vector.
 ;; => 2
 ```
 
-# scan-count! (utility)
+# scan-count!
 
 ```clojure
-(scan-count!
- creds
- table-name
- opts)
+(scan-count! creds table-name opts)
 ```
 
  - Returned channel contains a single integer representing the post-filter count of the scan.

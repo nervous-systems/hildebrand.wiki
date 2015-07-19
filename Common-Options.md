@@ -24,6 +24,10 @@ Used to alter the return value of a write.  Valid values:
  - `put-item!` - `:none`, or `:all-old`.
  - `update-item!` - `:none`, `:all-old`, `:all-new`, `updated-old` or `:updated-new`.
 
+## `:consistent`
+
+Used to request strongly-consistent views on read operations.
+
 ## `:when`, `:filter`
 
 See [[Conditional Operations]].
