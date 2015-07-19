@@ -18,7 +18,7 @@
 ```clojure
 ;; Constrained only by hash key, 10 at a time
 (async/into [] (query! creds :games {:user-id [:= "moea"]} {:limit 10}))
-;; => [{:game-title "Donkey Kong Tropical Freeze", :user-id "moea", :score 10}
+;; => [{:game-title "Donkey Kong", :user-id "moea", :score 10}
 ;;     {:game-title "Super Mario Bros.", :user-id "moea", :score 50}
 ;;     {:game-title "Super Metroid", :user-id "moea", :score 15}]
 
@@ -33,7 +33,8 @@
         {:limit 10
          :filter [:< [:score] 50]
          :project [:score]
-         :sort :desc})
+         :sort :desc}
+        {:chan (async/chan 10 (map :score))})
 ```
 
 # [scan!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html)
