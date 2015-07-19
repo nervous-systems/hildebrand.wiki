@@ -240,7 +240,7 @@ interpreted as a path on the same item, rather than a literal vector.
 ```
 
  - Returned channel contains a map of table names to sequences of retrieved items.
- - If the batch isn't entirely processed, the channel will contain an `ExceptionInfo` instance, with a `:type` of `:unprocessed-items`.  The `:unprocessed` key of the wrapped map will be a sequence of the unprocessed items. The `:result` key will hold the successfully retrieved items.
+ - If the batch isn't entirely processed, the channel will contain an `ExceptionInfo` instance, with a `:type` of `:unprocessed-items`.  The `:unprocessed` key of the error map will be a sequence of the unprocessed items - the `:result` key will hold the successfully retrieved items.
 
 ## Examples
 
@@ -257,7 +257,7 @@ interpreted as a path on the same item, rather than a literal vector.
 
 `(batch-write-item! creds write-spec)`
 
- - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unproceesed-items` error.
+ - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unprocesed-items` error.
 
 ## Examples
 
