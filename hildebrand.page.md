@@ -45,7 +45,7 @@
 ```
 
 - Behaviour very similar to `query!`, above, with no key constraints.
- - Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`
+ - Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`.
 
 ## Examples
 
