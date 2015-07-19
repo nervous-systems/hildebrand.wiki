@@ -45,7 +45,7 @@
 ```
 
 - Behaviour very similar to `query!`, above, with no key constraints
- - Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`
+- Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`
 
 ## Examples
 
@@ -68,15 +68,32 @@
 - Returns a map containing `:in-chan` and `:error-chan` keys
 - Writes to `:in-chan` are batched together before being sent to Dynamo
  - If `:table` is specified, bare items are expected on `:in-chan`
- - Otherwise, pairs of `[table-name item]` are expected
+ - Otherwise, pairs of `[table-name item]`
 - In the event of an error, consumption of `in-chan` will pause until the error is accepted by `error-chan`.  This can be modulated by supplying a buffered error channel.
 - As with `batch-write-item!`, if an error is of `:type` `:unprocessed-items`, the relevant items will be under the error's `:unprocessed` key.
+- Closing `:in-chan` will dispatch any currently accumulated batch, then halt further processing.
 
 ## Batch Options
  - `in-chan` Input channel, defaults to unbuffered
  - `error-chan` Error output channel, defaults to unbuffered
  - `period-ms`  The maximum interval for which to anticipate another write.  Defaults to 200ms.
  - `threshold`  Maximum batch size.  Defaults to 25, the maximum Dynamo permits in a single `batch-write-item` request
+
+## Examples
+
+```clojure
+(let [{:keys [in-chan error-chan]} (batching-writes creds {:table :characters})]
+  (go-loop []
+    (when-let [error (<! error-chan)]
+      (when (-> error ex-data :type (= :unprocessed-items))
+        ;; oops
+        ...)
+      (recur)))
+  (go
+    (>! in-chan {:name "Bertie Wooster"})
+    (>! in-chan {:name "Hildebrand 'Tuppy' Glossop"})
+    (close! in-chan)))
+```
 
 # batching-deletes
 
