@@ -6,9 +6,9 @@
 
 - `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`.
  - In addition to comparison operators, `:begins-with` and `:between` are supported.
- - As per Dynamo, there must be at least a hash-key constraint, which is required to be of type `:=` (equality).
-- `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit`, `:filter`, `:select`, `:project`, `:sort`.
- - - See [[Conditional Operations]] for `:filter` syntax.
+ - As per Dynamo, there must be at least a hash-key constraint, which is required to be a simple equality check.
+- `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit`, `:filter`, `:select`, `:project`, `:sort`, `:index`.
+ - See [[Conditional Operations]] for `:filter` syntax.
 - `page-opts` is an optional map having `:chan` (output channel) and `:maximum` keys.
 - Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required.
 - Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.  The channel will close once the query is exhausted, or on error.  Any errors will be written to the channel (as an `ExceptionInfo` instance) prior to closing.
@@ -42,4 +42,19 @@
 
 ```clojure
 (scan! creds table-name dynamo-opts & [page-opts])
+```
+
+- Behaviour very similar to `query!`, above, with no key constraints.
+ - Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`
+
+## Examples
+
+```clojure
+(scan! creds
+       :games
+       {:filter [:and
+                 [:between [:score] 15 50]
+                 [:contains [:game-title] "Super"]]
+        :limit 10
+        :consistent true})
 ```
