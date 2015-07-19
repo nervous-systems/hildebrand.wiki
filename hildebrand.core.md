@@ -4,11 +4,16 @@
 (create-table! creds table-spec)
 ```
 
- - The returned channel will contain a single map representing the created
-   table, having a `:table-status` key.
+- Keys are expressed as one or two element vectors - `[hash-key]` or `[hash-key range-key]`
+- Index projection options are represented as variants - `[tag]` or `[tag argument]`
+ - `[:all]`
+ - `[:include [attr1 attr2 ...]]`
+ - `[:keys-only]`
+- The returned channel will contain a single map representing the created
+   table.
+ - The `:table-status` response key can have values `:creating`, `:updating`, `:deleting` or `:active`.
 
 ## Examples
-
 
 ```clojure
 (def create-local-index
