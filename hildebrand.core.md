@@ -48,6 +48,14 @@
    `:start-table` (suitable for passing back in for subsequent requests).
  - Dynamo restricts `:limit` to 100.
 
+## Example
+
+```clojure
+(list-tables! creds {:limit 5 :start-table :games})
+;; => [:games :games__test :users :users__test :machines]
+;; => metadata = {:start-table :machines}
+```
+
 # [describe-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html)
 
 ```clojure
@@ -55,6 +63,37 @@
 ```
 
  - Returned channel contains a map, similar to those accepted & returned by `create-table!`
+
+## Example Response
+
+```clojure
+{:table :hildebrand-test-table-indexed,
+ :created 1437306620869,
+ :throughput {:read 1, :write 1, :decreases 0},
+ :size 0,
+ :keys (:user-id :game-title),
+ :status :active,
+ :attrs {:game-title :string, :timestamp :number, :user-id :string},
+ :indexes
+ {:local
+  [{:index-arn ...,
+    :name :hildebrand-test-table-indexed-local,
+    :size 0,
+    :count 0,
+    :keys [:user-id :timestamp],
+    :project [:include [:data]]}],
+  :global
+  [{:index-arn ...,
+    :name :hildebrand-test-table-indexed-global,
+    :size 0,
+    :count 0,
+    :status :active,
+    :keys [:game-title :timestamp],
+    :project [:keys-only],
+    :throughput {:read 1, :write 1, :decreases 0}}]},
+ :items 0,
+ :table-arn ...}
+```
 
 # [delete-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html)
 
