@@ -22,9 +22,9 @@ are required to be hash-prefixed in `:project`.
 
 Used to alter the return value of a write.  Valid values:
 
- - `delete-item!`: `:none`, or `:all-old`.
- - `put-item!`: `:none`, or `:all-old`.
- - `update-item!`: `:none`, `:all-old`, `:all-new`, `updated-old` or `:updated-new`.
+ - `delete-item!` - `:none`, or `:all-old`.
+ - `put-item!` - `:none`, or `:all-old`.
+ - `update-item!` - `:none`, `:all-old`, `:all-new`, `updated-old` or `:updated-new`.
 
 ## `:when`, `:filter`
 
