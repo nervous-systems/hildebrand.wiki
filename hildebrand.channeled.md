@@ -58,3 +58,30 @@
         :limit 10
         :consistent true})
 ```
+
+# batching-puts
+
+```clojure
+(batching-puts creds & [{:table table :batch-opts opts}])
+```
+
+- Returns a map containing `:in-chan` and `:error-chan` keys.
+- Writes to `:in-chan` are batched together before being sent to Dynamo.
+ - If `:table` is specified, bare items are expected on `:in-chan`.
+ - Otherwise, pairs of `[table-name item]` are expected.
+
+## Batch Options
+ - `in-chan` - Input channel, defaults to unbuffered channel
+ - `error-chan` - Error output channel, defaults to unbuffered channel, meaning processing of `in-chan` will suspend until the error is consumed.
+ - `period-ms`  - The maximum interval to wait after a write to `in-chan`, before sending the current batch to Dynamo.  Defaults to 200ms.
+ - `threshold` - The maximum batch size.  Defaults to 25, the maximum Dynamo permits in a single `batch-write-item` request.
+
+# batching-deletes
+
+
+```clojure
+(batching-deletes creds & [{:table table :batch-opts opts}])
+```
+
+ - Behaviour is identical to `batching-puts`, with the obvious difference that
+   items will be deleted, rather than inserted.
