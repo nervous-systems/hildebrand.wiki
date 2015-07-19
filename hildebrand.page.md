@@ -4,7 +4,7 @@
 (query! creds table-name where dynamo-opts & [page-opts])
 ```
 
-- `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`.  In addition to comparison operators, `:begins-with` and `:between` are supported.  As per Dynamo, there must be at least a hash-key constraint, which is required to be of type `:=` (equality).
+ - `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`.  In addition to comparison operators, `:begins-with` and `:between` are supported.  As per Dynamo, there must be at least a hash-key constraint, which is required to be of type `:=` (equality).
  - `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit`, `:filter`, `:select`, `:project`, `:sort`.
  - `page-opts` is an optional map having `:chan` (output channel) and `:maximum` keys.
  - Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required.
