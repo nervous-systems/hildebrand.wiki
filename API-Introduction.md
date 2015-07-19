@@ -46,6 +46,12 @@ obtained directly from the Dynamo API, complete with the `-exception` or
  - `:resource-not-found` (e.g. describing non-existent table)
  - `:conditional-failed` (precondition failure prevented a conditional write from succeeding)
 
+There is also a Hildebrand-defined error type:
+
+ - `:unprocessed-items`
+
+Which will be thrown if a batch operation doesn't entirely complete.
+
 The paged functions in [[hildebrand.page]] return channels comprised of multiple
 individual maps.  Errors, when they occur, will be placed on the output channel
 alongside the successful results, in the same format as above.
@@ -80,5 +86,5 @@ In most places where things are being named (tables, attributes, indexes, etc.)
 keywords may be used in place of strings, and will be retrieved as keywords when
 the equivalent representations are being loaded from Dynamo.
 
-Map keys (i.e. within objects of type `:map`), and members of `:string-set` keys
-will be keywordized when retrieved.
+Map keys (i.e. within objects of type `:map`), and members of `:string-set`
+attributes will be keywordized when retrieved.

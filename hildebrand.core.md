@@ -70,10 +70,10 @@
 (ensure-table! creds table-spec)
 ```
 
- - If a table with the given name doesn't exist, a `create-table!` will be
-issued.
- - The returned channel will close only when the status of the table is
-:active` - i.e. unlike `create-table!`, the table will be ready for use.
+ - If a table with the given name (i.e. the value of `:table` within table-spec)
+doesn't exist, a `create-table!` will be issued.  - The returned channel will
+close only when the status of the table is :active` - i.e. unlike
+`create-table!`, the table will be ready for use.
 
 # [update-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html)
 
@@ -87,7 +87,8 @@ issued.
 ## Example update-specs
 
 ```clojure
-{:stream-specification {:stream-enabled true :stream-view-type :new-and-old-images}}
+{:stream-specification {:stream-enabled true
+                        :stream-view-type :new-and-old-images}}
 {:indexes [[:delete {:name :my-global-index}]
            [:create {:name :better-global-index
                      ...}]]}
@@ -231,3 +232,41 @@ interpreted as a path on the same item, rather than a literal vector.
  - Valid values for `:return` are `:none` and `:all-old`
  - Returned channel will be empty, unless `:return` is set to `:all-old`, in which case it will contain a single map.
  - See [[Conditional Operations]]
+
+# [batch-get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html)
+
+```clojure
+(batch-get-item! creds table->specs)
+```
+
+ - Returned channel contains a map of table names to sequences of retrieved items.
+ - If the batch isn't entirely processed, the channel will contain an `ExceptionInfo` instance, with a `:type` of `:unprocessed-items`.  The `:unprocessed` key of the wrapped map will be a sequence of the unprocessed items. The `:result` key will hold the successfully retrieved items.
+
+## Examples
+
+```clojure
+(batch-get-item!
+ creds
+ {:hildebrand-test-table
+  {:project [:age]
+   :consistent true
+   :keys [{:name "John"} {:name "Paul"}]}})
+```
+
+# [batch-write-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html)
+
+`(batch-write-item! creds write-spec)`
+
+ - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unproceesed-items` error.
+
+## Examples
+
+```clojure
+(batch-write-item!
+ creds
+ {:put {:hildebrand-test-table
+        [{:name "John"}
+         {:name "Paul"}]}
+  :delete {:hildebrand-test-table
+           [{:name "George"}]}})
+```
