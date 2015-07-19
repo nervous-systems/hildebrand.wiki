@@ -1,4 +1,10 @@
-`put-item!` and `update-item!` accept a `:when` option, consisting of a nest of vectors, describing conditions which are required to hold for the operation to succeed.  In addition to `:and`, `:or` & `:not`, the
+`put-item!`, `delete-item!` and `update-item!` accept a `:when` option,
+consisting of a nest of vectors, describing conditions which are required to
+hold for the operation to succeed.
+
+`query!` & `scan!` accept a `:filter` option with identical structure.
+
+In addition to `:and`, `:or` & `:not`, the
 supported operations are:
 
  - `[:begins-with path substring]`

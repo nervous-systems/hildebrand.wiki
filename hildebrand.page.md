@@ -4,14 +4,12 @@
 (query! creds table-name where dynamo-opts & [page-opts])
 ```
 
- - `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit` (the number of items per page)
+- `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`.  In addition to comparison operators, `:begins-with` and `:between` are supported.  As per Dynamo, there must be at least a hash-key constraint, which is required to be of type `:=` (equality).
+ - `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit`, `:filter`, `:select`, `:project`, `:sort`.
  - `page-opts` is an optional map having `:chan` (output channel) and `:maximum` keys.
- - Either `:limit` or `:chan` is required.
- - `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`.
- - Other options include `:filter`, `:select`, `:project`, `:sort`.
- - See [[Conditional Expressions]] for `:filter` syntax.
+ - Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required.
+ - See [[Conditional Operations]] for `:filter` syntax.
  - Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.  The channel will close once the query is exhausted, or on error.  Any errors will be written to the channel (as an `ExceptionInfo` instance) prior to closing.
-
 
 ## Examples
 
@@ -28,13 +26,14 @@
         {:limit 10})
 
 ;; More options
-(query! creds :games
-        {:user-id [:= "moea"]}
-        {:limit 10
-         :filter [:< [:score] 50]
-         :project [:score]
-         :sort :desc}
-        {:chan (async/chan 10 (map :score))})
+(async/into []
+  (query! creds :games
+          {:user-id [:= "moea"]}
+          {:filter [:< [:score] 50]
+           :project [:score]
+           :sort :desc}
+          {:chan (async/chan 10 (map :score))}))
+;; => [15 10]
 ```
 
 # [scan!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html)
