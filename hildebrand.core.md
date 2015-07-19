@@ -112,7 +112,8 @@
 ```
 
  - If a table with the given name (i.e. the value of `:table` within table-spec)
-doesn't exist, a `create-table!` will be issued.  - The returned channel will
+doesn't exist, a `create-table!` will be issued.
+- The returned channel will
 close only when the status of the table is :active` - i.e. unlike
 `create-table!`, the table will be ready for use.
 
