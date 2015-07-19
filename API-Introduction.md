@@ -16,7 +16,7 @@ arguments (e.g. table name, key specification, etc.) in addition to the final
 argument - a map of keywords to option values.
 
 If using the library with Clojure, blocking/double-bang versions of each
-`hildebrand.core` function is available, e.g. `update-item!!`, etc.
+`hildebrand.core` function are available, e.g. `update-item!!`, etc.
 
 ## Types
 
@@ -52,12 +52,14 @@ the loaded from Dynamo.
 Map keys (i.e. within attributes of type `:map`), and members of `:string-set`
 attributes will be keywordized when retrieved.
 
-## Output
+## Errors
 
 All of the basic functions in [[hildebrand.core]] return a channel containing no
 values, or a single value.  If present, the value will be of some collection
 type, or an `ExceptionInfo` instance, wrapped around a map with `:type` and
-`:message` keys.  The `:type` values associated with errors are keywords
+`:message` keys.
+
+The `:type` values associated with errors are keywords
 obtained directly from the Dynamo API, complete with the `-exception` or
 `-error` suffix.  The two abbreviations employed are:
 
