@@ -79,6 +79,6 @@ There is also a Hildebrand-defined error type:
 
 Which will be thrown if a batch operation doesn't entirely complete.
 
-The paged functions in [[hildebrand.page]] return channels comprised of multiple
+The paged functions in [[hildebrand.channeled]] return channels comprised of multiple
 individual maps.  Errors, when they occur, will be placed on the output channel
 alongside the successful results, in the same format as above.

@@ -287,7 +287,7 @@ interpreted as a path on the same item, rather than a literal vector.
 ```
 
  - Returned channel contains a single integer representing the post-filter count of the query.
- - See [[hildebrand.page]] for detail on query options.
+ - See [[hildebrand.channeled]] for detail on query options.
 
 ## Examples
 
@@ -306,7 +306,7 @@ interpreted as a path on the same item, rather than a literal vector.
 ```
 
  - Returned channel contains a single integer representing the post-filter count of the scan.
- - See [[hildebrand.page]] for detail on scan options.
+ - See [[hildebrand.channeled]] for detail on scan options.
 
 # [batch-get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html)
 
