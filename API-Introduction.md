@@ -52,6 +52,13 @@ the loaded from Dynamo.
 Map keys (i.e. within attributes of type `:map`), and members of `:string-set`
 attributes will be keywordized when retrieved.
 
+### Binary
+
+In Clojure, byte arrays will be mapped to the `:binary` type, and sets of byte
+arrays to the `:binary-set` type.  On Node,
+[Buffer](https://nodejs.org/api/buffer.html) instances are used for representing
+binary data.
+
 ## Errors
 
 All of the basic functions in [[hildebrand.core]] return a channel containing no
