@@ -81,7 +81,7 @@
    `:start-table` (suitable for passing back in for subsequent requests).
  - Dynamo restricts `:limit` to 100.
 
-## Example
+## Examples
 
 ```clojure
 (list-tables! creds {:limit 5 :start-table :games})
@@ -95,8 +95,7 @@
 (describe-table! creds table-name)
 ```
 
- - Returned channel contains a map, similar to those accepted & returned by `create-table!`
-
+ - Returned channel contains a map of identical structure to the `create-table!` response
 
 # [delete-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html)
 
@@ -131,9 +130,11 @@ close only when the status of the table is :active` - i.e. unlike
 ```clojure
 {:stream-specification {:stream-enabled true
                         :stream-view-type :new-and-old-images}}
+
 {:indexes [[:delete {:name :my-global-index}]
            [:create {:name :better-global-index
-                     ...}]]}
+                     ...}]
+           [:update {:name :some-other-index ...}]]}
 ```
 
 # [get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)

@@ -7,15 +7,46 @@ the Dynamo operations in Hildebrand is as follows:
 (operation-name! creds [top-level-args ...] & [optional])
 ```
 
+If using the library with Clojure, blocking/double-bang versions of each
+`hildebrand.core` function is available, e.g. `update-item!!`, etc.
+
+## Types
+
+### Numbers
+
+Dynamo is unable to represent numbers with more than 38 digits of precision.  An
+error will be thrown client-side if an attempt is made to insert an
+unrepresentable number.
+
+In Clojure, all numbers retrieved from Dynamo will be typed as either
+`BigInteger` or `BigDecimal`, and can be inserted as any common numeric type
+(`Long`, `Double`, `Integer`, `Float`, `BigInteger`, `BigDecimal`).
+
+In Node/Clojurescript, [bignumber.js](https://github.com/MikeMcl/bignumber.js/)
+is used for wrapping numbers pulled out of Dynamo.  To adjust for the
+awkwardness of comparing these with their input values, Javascript `Number`
+instances are used for integer values having <= 15 digits of precision.  I'm
+open-minded about other approaches.
+
+### Keywords
+
+In most places where things are being named (tables, attributes, indexes, etc.)
+keywords may be used in place of strings, and will be retrieved as keywords when
+the equivalent representations are being loaded from Dynamo.
+
+Map keys (i.e. within objects of type `:map`), and members of `:string-set`
+attributes will be keywordized when retrieved.
+
 ## Input
 
-`creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map typically containing `:access-key` and `:secret-key`, and, optionally `:token` (for time-delimited credentials) and `:region` (e.g. "us-west-1").
+`creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map
+typically containing `:access-key` and `:secret-key`, and, optionally `:token`
+(for time-delimited credentials) / `:region` (e.g. "us-west-1").
 
-After creds, each function accepts zero or more operation-specific top level
+After creds, each function accepts zero or more operation-specific
 arguments (e.g. table name, key specification, etc.) in addition to the final
 argument - a map of keywords to option values. Some of these apply to multiple
 functions:
-
 
 #### `:capacity`
 
@@ -30,7 +61,7 @@ Similar to `:capacity`, with a value of either `:size`, or `:none`.  If
 specified, will populate the response's metadata with statistics about any
 collections modified by the operation.
 
-#### `:when`
+#### `:when`, `:filter`
 
 See [[Conditional Operations]].
 
@@ -61,30 +92,3 @@ alongside the successful results, in the same format as above.
 Hildebrand uses the type names `:string`, `:number`, `:list`, `:binary`,
 `:number-set`, `:string-set`, `:binary-set`, `:map`, `:null` and `:boolean`,
 rather than Dynamo's abbreviations.
-
-## Types
-
-### Numbers
-
-Dynamo is unable to represent numbers with more than 38 digits of precision.  An
-error will be thrown client-side if an attempt is made to insert an
-unrepresentable number.
-
-In Clojure, all numbers retrieved from Dynamo will be represented as either
-`BigInteger` or `BigDecimal`, and can be inserted as any common numeric type
-(`Long`, `Double`, `Integer`, `Float`, `BigInteger`, `BigDecimal`).
-
-In Node/Clojurescript, [bignumber.js](https://github.com/MikeMcl/bignumber.js/)
-is used for wrapping numbers pulled out of Dynamo.  To adjust for the
-awkwardness of comparing these with their input values, Javascript `Number`
-instances are used for integer values having <= 15 digits of precision.  I'm
-open-minded about other approaches.
-
-### Keywords
-
-In most places where things are being named (tables, attributes, indexes, etc.)
-keywords may be used in place of strings, and will be retrieved as keywords when
-the equivalent representations are being loaded from Dynamo.
-
-Map keys (i.e. within objects of type `:map`), and members of `:string-set`
-attributes will be keywordized when retrieved.
