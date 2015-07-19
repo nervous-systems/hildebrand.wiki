@@ -11,8 +11,8 @@ the Dynamo operations in Hildebrand is as follows:
 typically containing `:access-key` and `:secret-key`, and, optionally `:token`
 (for time-delimited credentials) / `:region` (e.g. "us-west-1").
 
-After creds, each function accepts zero or more operation-specific
-arguments (e.g. table name, key specification, etc.) in addition to the final
+After creds, each function accepts zero or more operation-specific arguments
+(e.g. table name, key specification, etc.) in addition to the final, optional
 argument - a map of keywords to option values.
 
 If using the library with Clojure, blocking/double-bang versions of each

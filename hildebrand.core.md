@@ -145,12 +145,10 @@ close only when the status of the table is :active` - i.e. unlike
   table-name
   {hash-key-attr ... [range-key-attr ...]}
   {:consistent false
-   :project [:column :#reserved ...]})
+   :project [:column ...]})
 ```
 
- - In `:project`, hash-prefixed column names are used to avoid conflicting with
-Dynamo's [extensive list of reserved
-words](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html).
+ - See [[Common Options]] for `:project`
  - The resulting channel will hold either a single map, or nothing.
 
 ## Examples
@@ -163,9 +161,8 @@ words](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedW
 (get-item!
  creds :hildebrand-test-table
  {:name "Tony Wilson"}
- {:project [:#name]}) ;; -> {:name "Tony Wilson"}
+ {:project [:name]}) ;; -> {:name "Tony Wilson"}
 ```
-(`name` is reserved, hence the hash)
 
 # [put-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
 
@@ -275,6 +272,41 @@ interpreted as a path on the same item, rather than a literal vector.
  - Valid values for `:return` are `:none` and `:all-old`
  - Returned channel will be empty, unless `:return` is set to `:all-old`, in which case it will contain a single map.
  - See [[Conditional Operations]]
+
+# query-count! (utility)
+
+```clojure
+(query-count!
+ creds
+ table-name
+ {hash-key-attr constraint [range-key-attr constraint]}
+ opts)
+```
+
+ - Returned channel contains a single integer representing the post-filter count of the query.
+ - See [[hildebrand.page]] for detail on query options.
+
+## Examples
+
+```clojure
+(query-count!
+ creds :games
+ {:user-id [:= "moea"]}
+ {:filter [:between [:score] 10 30]})
+;; => 2
+```
+
+# scan-count! (utility)
+
+```clojure
+(scan-count!
+ creds
+ table-name
+ opts)
+```
+
+ - Returned channel contains a single integer representing the post-filter count of the scan.
+ - See [[hildebrand.page]] for detail on scan options.
 
 # [batch-get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html)
 

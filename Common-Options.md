@@ -14,9 +14,7 @@ collections modified by the operation.
 ## `:project`
 
 Used to include a subset of an items columns in a query result, e.g. `{:project
-[:#name :age]}`.  Column names which clash with [Dynamo reserved
-words](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html)
-are required to be hash-prefixed in `:project`.
+[:name :age]}`.
 
 ## `:return`
 
