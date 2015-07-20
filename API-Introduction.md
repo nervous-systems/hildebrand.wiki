@@ -18,6 +18,16 @@ argument - a map of keywords to option values.
 If using the library with Clojure, blocking/double-bang versions of each
 `hildebrand.core` function are available, e.g. `update-item!!`, etc.
 
+### Channeled Functions
+
+All of the functions in [[hildebrand.core]] and [[hildebrand.streams]] return a
+channel which will contain at most one value.
+
+Where `core.async` can be leveraged more fruitfully, alternative implementations
+exist in [[hildebrand.channeled]] and [[hildebrand.streams.channeled]].  There
+are also utilities which would be awkward to express without channels, like
+`batching-puts`, etc.
+
 ## Types
 
 Types are only specified when creating tables or indexes - the rest of the time
