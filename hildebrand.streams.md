@@ -5,7 +5,7 @@ to the corresponding AWS API documentation.
 # [describe-stream!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_DescribeStream.html)
 
 ```clojure
-(describe-stream! stream-arn & [{:limit limit ...}])
+(describe-stream! creds stream-arn & [{:limit limit ...}])
 ```
 
 - `limit` applies to the list of shards included in the response.
@@ -27,5 +27,32 @@ to the corresponding AWS API documentation.
 
 - As with the Dynamo functions in [[hildebrand.core]], the key schema
    representation is either `[hash-key]` or `[hash-key range-key]`
-- Shard sequence numbers are represented as vectors or `[start end]`, with end `nil`
+- Shard sequence numbers are represented as vectors of `[start end]`, with end `nil`
    for open shards.  Sequence numbers are parsed as bigints.
+
+# [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
+
+```clojure
+(get-records! creds shard-iterator & [{:limit limit}])
+```
+
+ - See `get-records!` in [[hildebrand.streams.channeled]] for a more convenient
+   approach.
+
+# [get-shard-iterator!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetShardIterator.html)
+
+```clojure
+(get-shard-iterator! creds stream-arn shard-id iterator-type & [{:sequence-number x}]
+```
+
+- Valid values for `iterator-type` are `:at-sequence-number`, `:after-sequence-number`, `:trim-horizon` and `:latest`.  The first two require a `:sequence-number` to be specified.
+- `stream-arn` can be obtained from `describe-stream!`, or by passing a table name `latest-stream-arn!`
+- `shard-id` is obtainable from [[hildebrand.streams.channeled]]'s `get-shards!`, or `describe-stream!`
+
+# [list-streams!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_ListStreams.html)
+
+```clojure
+(list-streams! creds & [{:table-name name :limit limit}])
+```
+
+ - See [[hildebrand.streams.channeled]] for a more convenient implementation
