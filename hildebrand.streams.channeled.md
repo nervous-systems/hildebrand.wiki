@@ -37,6 +37,7 @@ Closing the returned channel will halt any processing.
 ```clojure
 (get-shards! creds stream-arn {:limit limit ...}
   & [{:maximum max :chan chan :as batch-opts}])
+```
 
  - This is a version of `describe-stream!` which returns a channel containing the results of paginating the shards
  - Dynamo's upper value on `:limit` is 100
