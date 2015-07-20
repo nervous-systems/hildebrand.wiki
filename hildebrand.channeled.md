@@ -5,7 +5,8 @@ counterpart in the core namespace.
 The general pattern for the outgoing functions is
 
 ``` clojure
-(operation! creds ... dynamo-opts & [{:keys [chan maximum] :as page-opts}])
+(operation! creds ... dynamo-opts
+  & [{:keys [chan maximum] :as page-opts}])
 ```
 
 `dynamo-opts` is operation-dependent, however its `:limit` key applies to all
@@ -21,14 +22,14 @@ Closing the returned channel will halt any processing.
 # [query!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html)
 
 ```clojure
-(query! creds table-name where dynamo-opts
+(query! creds table-name where
+  {:keys [limit filter select project sort index] :as dynamo-opts}
   & [{:keys [chan maximum] :as page-opts}])
 ```
 
 - `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`
  - In addition to comparison operators, `:begins-with` and `:between` are supported
  - As per Dynamo, there must be at least a hash-key constraint, which is required to be a simple equality check
-- `dynamo-opts` is a map of Dynamo-level options for the query operation - e.g. `:limit`, `:filter`, `:select`, `:project`, `:sort`, `:index`
  - See [[Conditional Operations]] for `:filter` syntax
 - Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required
 - Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.
@@ -62,12 +63,13 @@ Closing the returned channel will halt any processing.
 # [scan!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html)
 
 ```clojure
-(scan! creds table-name dynamo-opts
+(scan! creds table-name
+  {:keys [limit filter index segment segments select project consistent]
+   :as dynamo-opts}
   & [{:keys [chan maximum] :as page-opts}])
 ```
 
 - Behaviour very similar to `query!`, above, with no key constraints
-- Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`
 - As with `query!`, either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required
 
 ## Examples
