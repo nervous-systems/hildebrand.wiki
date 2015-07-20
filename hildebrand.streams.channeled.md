@@ -12,7 +12,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (list-streams! creds {:keys [limit table-name]}
-  & [{keys [maximum chan] :as batch-opts}])
+  & [{:keys [maximum chan] :as batch-opts}])
 ```
 
  - Specifying `:table-name` will confine the results to a particular table
@@ -35,7 +35,7 @@ Closing the returned channel will halt any processing.
 # get-shards!
 
 ```clojure
-(get-shards! creds stream-arn {keys [limit]}
+(get-shards! creds stream-arn {:keys [limit]}
   & [{:keys [maximum chan] :as batch-opts}])
 ```
 
@@ -52,7 +52,7 @@ Closing the returned channel will halt any processing.
  - The metadata of each shard contains the keys from the associated `describe-table!` result (e.g. `:key-schema`, `:stream-status`, etc.)
 
 
-## [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
+# [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
 
 ```clojure
 (get-records! creds stream-arn shard-id iterator-type
