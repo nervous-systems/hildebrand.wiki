@@ -96,7 +96,7 @@ Closing the returned channel will halt any processing.
 # batching-puts
 
 ```clojure
-(batching-puts creds & [{:table table :batch-opts opts}])
+(batching-puts creds & [{:keys [table batch-opts]}])
 ```
 
 - Returns a map containing `:in-chan` and `:error-chan` keys
@@ -133,7 +133,7 @@ Closing the returned channel will halt any processing.
 # batching-deletes
 
 ```clojure
-(batching-deletes creds & [{:table table :batch-opts opts}])
+(batching-deletes creds & [{:keys [table batch-opts]}])
 ```
 
  - Behaviour is identical to `batching-puts`, with the obvious difference that
