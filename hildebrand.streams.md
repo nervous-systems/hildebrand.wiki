@@ -42,7 +42,8 @@ to the corresponding AWS API documentation.
 # [get-shard-iterator!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetShardIterator.html)
 
 ```clojure
-(get-shard-iterator! creds stream-arn shard-id iterator-type & [{:sequence-number x}]
+(get-shard-iterator! creds stream-arn shard-id iterator-type
+  & [{:sequence-number x}]
 ```
 
 - Valid values for `iterator-type` are `:at-sequence-number`, `:after-sequence-number`, `:trim-horizon` and `:latest`.  The first two require a `:sequence-number` to be specified.
