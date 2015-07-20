@@ -5,7 +5,7 @@ to the corresponding AWS API documentation.
 # [describe-stream!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_DescribeStream.html)
 
 ```clojure
-(describe-stream! creds stream-arn & [{:limit limit ...}])
+(describe-stream! creds stream-arn & [{:keys [limit}])
 ```
 
 - `limit` applies to the list of shards included in the response.
@@ -33,7 +33,7 @@ to the corresponding AWS API documentation.
 # [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
 
 ```clojure
-(get-records! creds shard-iterator & [{:limit limit}])
+(get-records! creds shard-iterator & [{keys [limit])
 ```
 
  - See `get-records!` in [[hildebrand.streams.channeled]] for a more convenient
@@ -53,7 +53,16 @@ to the corresponding AWS API documentation.
 # [list-streams!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_ListStreams.html)
 
 ```clojure
-(list-streams! creds & [{:table-name name :limit limit}])
+(list-streams! creds & [{keys [limit table-name}])
 ```
 
  - See [[hildebrand.streams.channeled]] for a more convenient implementation
+
+# latest-stream-arn!
+
+```clojure
+(latest-stream-arn! creds table-name)
+```
+
+ - Returns the latest stream ARN for the Dynamo table with the given name
+ - Performs a `describe-table!` and returns the value of `:latest-stream-arn`
