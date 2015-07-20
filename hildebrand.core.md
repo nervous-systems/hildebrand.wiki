@@ -118,8 +118,8 @@ close only when the status of the table is `:active` - i.e. unlike
 
 ```clojure
 (update-table! creds table-name
-  & {:keys [indexes stream-specification attrs throughput]
-     :as update-spec})
+  {:keys [indexes stream-specification attrs throughput]
+   :as update-spec})
 ```
 
  - Returned channel contains a map describing the updated table
