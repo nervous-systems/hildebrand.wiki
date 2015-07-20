@@ -1,3 +1,21 @@
+These functions all use asynchronous channels in a more involved way than those
+in [[hildebrand.core]], and generally correspond to some sequence-returning
+counterpart in the core namespace.
+
+The general pattern for the outgoing functions is
+
+``` clojure
+(operation! creds ... dynamo-opts & [page-opts])
+```
+
+`dynamo-opts` is operation-dependent, however its `:limit` key applies to all
+operations.  Note that following Dynamo's convention, `:limit` means
+per-fetch/page, not total.
+
+`page-opts` can be supplied with values for `:chan` (output channel) and
+`:maximum` (total number of items).  Either `:limit` or `:chan` must be supplied
+for the outgoing operations below (`query!`, `scan!` & `list-tables!`).
+
 # [query!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html)
 
 ```clojure
@@ -11,7 +29,8 @@
  - See [[Conditional Operations]] for `:filter` syntax
 - `page-opts` is an optional map having `:chan` (output channel) and `:maximum` keys
 - Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required
-- Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.  The channel will close once the query is exhausted, or on error.  Any errors will be written to the channel (as an `ExceptionInfo` instance) prior to closing
+- Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.
+- The channel will close once the query is exhausted, or on error.  The error will be written to the channel (as an `ExceptionInfo` instance) prior to closing.
 
 ## Examples
 
@@ -46,6 +65,7 @@
 
 - Behaviour very similar to `query!`, above, with no key constraints
 - Supports `:filter`, `:index`, `:limit`, `:segment`, `:segments`, `:select`, `:project`, `:consistent`
+- As with `query!`, either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required
 
 ## Examples
 
@@ -59,6 +79,16 @@
         :consistent true})
 ```
 
+# [list-tables!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ListTables.html)
+
+```clojure
+(list-tables creds {:keys [limit]} & [page-opts])
+```
+
+ - Returns a channel containing keyword table names
+ - If a `:limit` isn't specified, a channel must be provided as `:chan` in `page-opts`
+ - 100 is the upper limit allowed by Dynamo
+
 # batching-puts
 
 ```clojure
@@ -69,7 +99,7 @@
 - Writes to `:in-chan` are batched together before being sent to Dynamo
  - If `:table` is specified, bare items are expected on `:in-chan`
  - Otherwise, pairs of `[table-name item]`
-- In the event of an error, consumption of `in-chan` will pause until the error is accepted by `error-chan`.  This can be modulated by supplying a buffered error channel.
+- In the event of an error, consumption of `in-chan` will pause until the exception is accepted by `error-chan`.  This can be modulated by supplying a buffered error channel.
 - As with `batch-write-item!`, if an error is of `:type` `:unprocessed-items`, the relevant items will be under the error's `:unprocessed` key.
 - Closing `:in-chan` will dispatch any currently accumulated batch, then halt further processing.
 
@@ -103,4 +133,4 @@
 ```
 
  - Behaviour is identical to `batching-puts`, with the obvious difference that
-   items will be deleted, rather than inserted.
+   items will be deleted, rather than inserted

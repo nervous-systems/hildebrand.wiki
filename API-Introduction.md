@@ -8,8 +8,8 @@ the Dynamo operations in Hildebrand is as follows:
 ```
 
 `creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map
-typically containing `:access-key` and `:secret-key`, and, optionally `:token`
-(for time-delimited credentials) / `:region` (e.g. "us-west-1").
+typically containing `:access-key` and `:secret-key`, and, optionally: `:token`
+(for time-delimited credentials), `:region` (e.g. "us-west-1") or `:endpoint`.
 
 After creds, each function accepts zero or more operation-specific arguments
 (e.g. table name, key specification, etc.) in addition to the final, optional
@@ -77,8 +77,14 @@ There is also a Hildebrand-defined error type:
 
  - `:unprocessed-items`
 
-Which will be thrown if a batch operation doesn't entirely complete.
+Which will be thrown if a batch operation doesn't entirely complete, and
+contains `:unprocessed` and `:results` keys.
 
-The paged functions in [[hildebrand.channeled]] return channels comprised of multiple
-individual maps.  Errors, when they occur, will be placed on the output channel
-alongside the successful results, in the same format as above.
+The paged functions in [[hildebrand.channeled]] (`query!`, `scan!`) communicate
+by placing item maps on their output channels.  Errors, when they occur, will be
+placed on the output channel alongside the successful results, in the same
+format as above.
+
+The batching output functions in [[hildebrand.channeled]] (`batching-puts`,
+`batching-deletes`) return distinct error channels, as there is no output when
+writes are successful.

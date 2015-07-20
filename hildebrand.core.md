@@ -79,9 +79,7 @@ Functions which correspond to single Dynamo operations are linked to the Dynamo 
   :start-table table-name})
 ```
 
- - Returned channel contains a vector of keywords, having a metadata key
-   `:start-table` (suitable for passing back in for subsequent requests).
- - Dynamo restricts `:limit` to 100.
+ - See [[hildebrand.channeled]] for a more convenient implementation
 
 ## Examples
 
@@ -333,6 +331,7 @@ interpreted as a path on the same item, rather than a literal vector.
 `(batch-write-item! creds write-spec)`
 
  - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unprocesed-items` error.
+ - See [[hildebrand.channeled]] for a different approach to batch writes.
 
 ## Examples
 
