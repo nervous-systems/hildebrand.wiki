@@ -33,11 +33,11 @@ to the corresponding AWS API documentation.
 # [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
 
 ```clojure
-(get-records! creds shard-iterator & [{:keys [limit])
+(get-records! creds shard-iterator & [{:keys [limit]})
 ```
 
  - See `get-records!` in [[hildebrand.streams.channeled]] for a more convenient
-   approach.
+   approach
 
 # [get-shard-iterator!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetShardIterator.html)
 

@@ -73,10 +73,7 @@ Functions which correspond to single Dynamo operations are linked to the Dynamo 
 # [list-tables!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ListTables.html)
 
 ```clojure
-(list-tables!
- creds
- {:limit limit
-  :start-table table-name})
+(list-tables! creds & [{:keys [limit start-table]}])
 ```
 
  - See [[hildebrand.channeled]] for a more convenient implementation
@@ -145,12 +142,11 @@ close only when the status of the table is `:active` - i.e. unlike
   creds
   table-name
   {hash-key-attr ... [range-key-attr ...]}
-  {:consistent false
-   :project [:column ...]})
+  & [{:keys [consistent project]}])
 ```
 
- - See [[Common Options]] for `:project`.
- - The resulting channel will hold either a single map, or nothing.
+ - See [[Common Options]] for `:consistent` & `:project`
+ - The resulting channel will hold either a single map, or nothing
 
 ## Examples
 
@@ -172,8 +168,7 @@ close only when the status of the table is `:active` - i.e. unlike
   creds
   table-name
   {attr ...}
-  {:when condition
-   :return :none})
+  & [{:keys [when return]}])
 ```
 
  - Valid values for `:return` are `:none` and `:all-old`.  Default is `:none`.
@@ -200,9 +195,7 @@ close only when the status of the table is `:active` - i.e. unlike
  :hildebrand-test-table
  {hash-key-attr ... [range-key-attr ...]}
  update-map
- {:return :none
-  :when condition
-  :metrics :none})
+ & [{:keys [when return metrics]}])
 ```
 
  - For this operation, valid `:return` values are `:all-old`, `:all-new`,
@@ -266,8 +259,7 @@ interpreted as a path on the same item, rather than a literal vector.
  creds
  table-name
  {hash-key-attr ... [range-key-attr ...]}
- {:when condition
-  :return :none})
+ & [{:keys [when return]}])
 ```
 
  - Valid values for `:return` are `:none` and `:all-old`
