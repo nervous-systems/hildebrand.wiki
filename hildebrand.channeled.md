@@ -96,18 +96,20 @@ Closing the returned channel will halt any processing.
 # batching-puts
 
 ```clojure
-(batching-puts creds & [{:keys [table batch-opts]}])
+(batching-puts creds &
+  [table {:keys [period-ms threshold in-chan error-chan]
+          :as batch-opts}])
 ```
 
 - Returns a map containing `:in-chan` and `:error-chan` keys
 - Writes to `:in-chan` are batched together before being sent to Dynamo
- - If `:table` is specified, bare items are expected on `:in-chan`
+ - If `table` is specified, bare items are expected on `:in-chan`
  - Otherwise, pairs of `[table-name item]`
 - In the event of an error, consumption of `in-chan` will pause until the exception is accepted by `error-chan`.  This can be modulated by supplying a buffered error channel.
 - As with `batch-write-item!`, if an error is of `:type` `:unprocessed-items`, the relevant items will be under the error's `:unprocessed` key.
 - Closing `:in-chan` will dispatch any currently accumulated batch, then halt further processing.
 
-## Batch Options
+## batch-opts
  - `in-chan` Input channel, defaults to unbuffered
  - `error-chan` Error output channel, defaults to unbuffered
  - `period-ms`  The maximum interval for which to anticipate another write.  Defaults to 200ms.
@@ -133,7 +135,9 @@ Closing the returned channel will halt any processing.
 # batching-deletes
 
 ```clojure
-(batching-deletes creds & [{:keys [table batch-opts]}])
+(batching-deletes creds &
+  [table {:keys [period-ms threshold in-chan error-chan]
+          :as batch-opts}])
 ```
 
  - Behaviour is identical to `batching-puts`, with the obvious difference that
