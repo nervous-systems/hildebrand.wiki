@@ -16,6 +16,8 @@ per-fetch/page, not total.
 `:maximum` (total number of items).  Either `:limit` or `:chan` must be supplied
 for the outgoing operations below (`query!`, `scan!` & `list-tables!`).
 
+Closing the returned channel will halt any processing.
+
 # [query!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html)
 
 ```clojure
