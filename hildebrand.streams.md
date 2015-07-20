@@ -43,7 +43,7 @@ to the corresponding AWS API documentation.
 
 ```clojure
 (get-shard-iterator! creds stream-arn shard-id iterator-type
-  & [{:sequence-number x}]
+  & [{:keys [sequence-number]}]
 ```
 
 - Valid values for `iterator-type` are `:at-sequence-number`, `:after-sequence-number`, `:trim-horizon` and `:latest`.  The first two require a `:sequence-number` to be specified.

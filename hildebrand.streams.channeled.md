@@ -56,7 +56,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (get-records! creds stream-arn shard-id iterator-type
-  {:keys [limit sequence-number} & [{:keys [chan] :as batch-opts}])
+  {:keys [limit sequence-number]} & [{:keys [chan] :as batch-opts}])
 ```
 
  - Retrieves a shard iterator and attempts to exhaust its records
