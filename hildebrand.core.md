@@ -117,11 +117,12 @@ close only when the status of the table is `:active` - i.e. unlike
 # [update-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html)
 
 ```clojure
-(update-table! creds table-name update-spec)
+(update-table! creds table-name
+  & {:keys [indexes stream-specification attrs throughput]
+     :as update-spec})
 ```
 
- - Returned channel contains a map describing the updated table.
- - Valid keys in update-spec are `:indexes`, `:stream-specification`, `:attrs` and `:throughput`.
+ - Returned channel contains a map describing the updated table
 
 ## Example update-specs
 
@@ -158,7 +159,7 @@ close only when the status of the table is `:active` - i.e. unlike
 (get-item!
  creds :hildebrand-test-table
  {:name "Tony Wilson"}
- {:project [:name]}) ;; -> {:name "Tony Wilson"}
+ {:project [:occupation]}) ;; -> {:occupation "Host"}
 ```
 
 # [put-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)
@@ -195,7 +196,7 @@ close only when the status of the table is `:active` - i.e. unlike
  :hildebrand-test-table
  {hash-key-attr ... [range-key-attr ...]}
  update-map
- & [{:keys [when return metrics]}])
+ & [{:keys [when return]}])
 ```
 
  - For this operation, valid `:return` values are `:all-old`, `:all-new`,
@@ -203,7 +204,6 @@ close only when the status of the table is `:active` - i.e. unlike
  - The returned channel will contain no value by default.  If `:return` is
 other-than `:none`, the channel will contain a single map value.
  - See [[Conditional Operations]].
-
 
 ## Update Map
 
@@ -273,7 +273,7 @@ interpreted as a path on the same item, rather than a literal vector.
  creds
  table-name
  {hash-key-attr constraint [range-key-attr constraint]}
- opts)
+ & [opts])
 ```
 
  - Returned channel contains a single integer representing the post-filter count of the query.
@@ -292,7 +292,7 @@ interpreted as a path on the same item, rather than a literal vector.
 # scan-count!
 
 ```clojure
-(scan-count! creds table-name opts)
+(scan-count! creds table-name & [opts])
 ```
 
  - Returned channel contains a single integer representing the post-filter count of the scan.
@@ -320,7 +320,7 @@ interpreted as a path on the same item, rather than a literal vector.
 
 # [batch-write-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html)
 
-`(batch-write-item! creds write-spec)`
+`(batch-write-item! creds {:keys [put delete] :as write-spec})`
 
  - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unprocesed-items` error.
  - See [[hildebrand.channeled]] for a different approach to batch writes.
