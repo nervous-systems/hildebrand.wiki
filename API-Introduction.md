@@ -1,17 +1,15 @@
 Most of the functions in [[hildebrand.core]] correspond directly to their Dynamo
 counterparts (and are identically named) though the representations used for
 parameters differ significantly from the Dynamo API.  The signature of all of
-the Dynamo operations in Hildebrand is as follows:
+the fundamental Dynamo operations in Hildebrand is as follows:
 
 ```clojure
 (operation-name! creds [top-level-args ...] & [optional])
 ```
 
-`creds`, as per [eulalie](https://github.com/nervous-systems/eulalie), is a map
-typically containing `:access-key` and `:secret-key`, and, optionally: `:token`
-(for time-delimited credentials), `:region` (e.g. "us-west-1") or `:endpoint`.
+`creds`, as per [Eulalie](https://github.com/nervous-systems/eulalie), is a map describing either root account credentials, or credentials identifying an IAM/instance-specific role.  A more in-depth explanation of the options is available [on the eulalie.creds page of the Eulalie wiki](https://github.com/nervous-systems/eulalie/wiki/eulalie.creds).  In the simplest case (default region, no IAM role, etc.) `creds` will contain values for `:access-key` & `:secret-key`.
 
-After creds, each function accepts zero or more operation-specific arguments
+After `creds`, each function accepts zero or more operation-specific arguments
 (e.g. table name, key specification, etc.) in addition to the final, optional
 argument - a map of keywords to option values.
 
@@ -25,13 +23,13 @@ channel which will contain at most one value.
 
 Where `core.async` can be leveraged more fruitfully, alternative implementations
 exist in [[hildebrand.channeled]] and [[hildebrand.streams.channeled]].  There
-are also utilities which would be awkward to express without channels, like
-`batching-puts`, etc.
+are also utilities which would be awkward to express without channels, e.g.
+[[batching-puts|hildebrand.channeled#batching-puts]], etc.
 
 ## Types
 
 Types are only specified when creating tables or indexes - the rest of the time
-they're inferred from column values.
+they're inferred from item values.
 
 Hildebrand uses the type names `:string`, `:number`, `:list`, `:binary`,
 `:number-set`, `:string-set`, `:binary-set`, `:map`, `:null` and `:boolean`,
@@ -87,14 +85,14 @@ There is also a Hildebrand-defined error type:
 
  - `:unprocessed-items`
 
-Which will be thrown if a batch operation doesn't entirely complete, and
-contains `:unprocessed` and `:results` keys.
+Which will be thrown if a batch operation doesn't entirely complete.  The error map will
+contain `:unprocessed` and `:results` keys.
 
-The paged functions in [[hildebrand.channeled]] (`query!`, `scan!`) communicate
+The paged functions in [[hildebrand.channeled]] ([[query!|hildebrand.channeled#query]], [[scan!|hildebrand.channeled#scan]]) communicate
 by placing item maps on their output channels.  Errors, when they occur, will be
 placed on the output channel alongside the successful results, in the same
 format as above.
 
-The batching output functions in [[hildebrand.channeled]] (`batching-puts`,
-`batching-deletes`) return distinct error channels, as there is no output when
+The batching output functions in [[hildebrand.channeled]] ([[batching-puts|hildebrand.channeled#batching-puts]],
+[[batching-deletes|hildebrand.channeled#batching-deletes]]) return distinct error channels, as there is no output when
 writes are successful.
