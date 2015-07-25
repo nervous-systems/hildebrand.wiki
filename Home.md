@@ -37,7 +37,7 @@ rather than Dynamo's abbreviations.
 
 ### Numbers
 
-Dynamo is unable to represent numbers with more than 38 digits of precision.  An
+Dynamo is unable to represent numbers with more than 38 digits of precision (unable to represent them _as numbers_.  Strings and byte arrays are available).  An
 error will be thrown client-side if an attempt is made to insert an
 unrepresentable number.
 
