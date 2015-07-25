@@ -48,7 +48,7 @@ to the corresponding AWS API documentation.
 
 - Valid values for `iterator-type` are `:at-sequence-number`, `:after-sequence-number`, `:trim-horizon` and `:latest`.  The first two require a `:sequence-number` to be specified.
 - `stream-arn` can be obtained from `describe-stream!`, or by passing a table name `latest-stream-arn!`
-- `shard-id` is obtainable from [[hildebrand.streams.channeled/get-shards!|hildebrand.streams.channeled#get-shards]] or via [[describe-stream!|#describe-stream]]
+- `shard-id` is obtainable from [[hildebrand.streams.channeled/get-shards!|hildebrand.streams.channeled#get-shards]] or via [[describe-stream!|hildebrand.streams#describe-stream]]
 
 # [list-streams!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_ListStreams.html)
 
