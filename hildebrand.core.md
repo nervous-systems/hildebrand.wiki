@@ -269,15 +269,11 @@ interpreted as a path on the same item, rather than a literal vector.
 # query-count!
 
 ```clojure
-(query-count!
- creds
- table-name
- {hash-key-attr constraint [range-key-attr constraint]}
- & [opts])
+(query-count! creds table-name where & [opts])
 ```
 
  - Returned channel contains a single number representing the post-filter count of the query.
- - See [[hildebrand.channeled/query!|hildebrand.channeled#query]]  for detail on query options.
+ - See [[hildebrand.channeled/query!|hildebrand.channeled#query]]  for detail on `where`, and other query options.
 
 ## Examples
 
