@@ -65,4 +65,4 @@ to the corresponding AWS API documentation.
 ```
 
  - Returns the latest stream ARN for the Dynamo table with the given name
- - Performs a [[describe-table!|#describe-table]] and returns the value of `:latest-stream-arn`
+ - Performs a [[describe-table!|hildebrand.core#describe-table]] and returns the value of `:latest-stream-arn`
