@@ -1,4 +1,4 @@
-Functions which correspond to single Dynamo operations are linked to the Dynamo API documentation.
+Below, functions corresponding to single Dynamo operations are linked to the appropriate Dynamo API documentation.
 
 # [create-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
@@ -76,7 +76,7 @@ Functions which correspond to single Dynamo operations are linked to the Dynamo 
 (list-tables! creds & [{:keys [limit start-table]}])
 ```
 
- - See [[hildebrand.channeled]] for a more convenient implementation
+ - See [[hildebrand.channeled/list-tables!|hildebrand.channeled#list-tables]] for a more convenient implementation
 
 ## Examples
 
@@ -276,8 +276,8 @@ interpreted as a path on the same item, rather than a literal vector.
  & [opts])
 ```
 
- - Returned channel contains a single integer representing the post-filter count of the query.
- - See [[hildebrand.channeled]] for detail on query options.
+ - Returned channel contains a single number representing the post-filter count of the query.
+ - See [[hildebrand.channeled/query!|hildebrand.channeled#query]]  for detail on query options.
 
 ## Examples
 
@@ -295,8 +295,8 @@ interpreted as a path on the same item, rather than a literal vector.
 (scan-count! creds table-name & [opts])
 ```
 
- - Returned channel contains a single integer representing the post-filter count of the scan.
- - See [[hildebrand.channeled]] for detail on scan options.
+ - Returned channel contains a single number representing the post-filter count of the scan.
+ - See [[hildebrand.channeled/scan!|hildebrand.channeled#scan]] for more detail on scan options.
 
 # [batch-get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html)
 
@@ -323,7 +323,7 @@ interpreted as a path on the same item, rather than a literal vector.
 `(batch-write-item! creds {:keys [put delete] :as write-spec})`
 
  - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unprocesed-items` error.
- - See [[hildebrand.channeled]] for a different approach to batch writes.
+ - See [[hildebrand.channeled/batching-puts|hildebrand.channeled#batching-puts]] & [[hildebrand.channeled/batching-deletes|hildebrand.channeled#batching-deletes]] for a different approach to batch writes.
 
 ## Examples
 
