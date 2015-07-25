@@ -1,8 +1,8 @@
-`put-item!`, `delete-item!` and `update-item!` accept a `:when` option,
+[[put-item!|hildebrand.core#put-item]], [[delete-item!|hildebrand.core#delete-item]] and [[update-item!|hildebrand.core#update-item]] accept a `:when` option,
 consisting of a nest of vectors, describing conditions which are required to
 hold for the operation to succeed.
 
-`query!` & `scan!` accept a `:filter` option with identical structure.
+[[query!|hildebrand.channeled#query]] & [[scan!|hildebrand.channeled#scan]] accept a `:filter` option with identical structure (used for Dynamo-side filtering of query results).
 
 In addition to `:and`, `:or` & `:not`, the
 supported operations are:
@@ -34,8 +34,8 @@ from literal vectors can be done with the `#hildebrand/path` and
  [:in [:age] [30 33 34]]
  [:not [:in [:age] #{30 34}]]
  [:or
-  [:begins-with [:hobby] "St"]
-  [:begins-with [:hobby] "Tro"]]]
+  [:begins-with [:hobby] "Sta"]
+  [:begins-with [:hobby] "Stra"]]]
 
 [:and
   [:or
