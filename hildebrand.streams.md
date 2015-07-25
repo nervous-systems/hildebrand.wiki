@@ -8,8 +8,8 @@ to the corresponding AWS API documentation.
 (describe-stream! creds stream-arn & [{:keys [limit}])
 ```
 
-- `limit` applies to the list of shards included in the response.
-- For the purpose of enumerating the shards in a stream, see `get-shards!` in [[hildebrand.streams.channeled]].
+- `limit` applies to the list of shards included in the response
+- For the purpose of enumerating the shards in a stream, see [[hildebrand.streams.channeled/get-shards!|hildebrand.streams.channeled#get-shards]]
 
 ## Example Response
 ```clojure
@@ -36,7 +36,7 @@ to the corresponding AWS API documentation.
 (get-records! creds shard-iterator & [{:keys [limit]})
 ```
 
- - See `get-records!` in [[hildebrand.streams.channeled]] for a more convenient
+ - See [[hildebrand.streams.channeled/get-records!|hildebrand.streams.channeled#get-records]] for a more convenient
    approach
 
 # [get-shard-iterator!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetShardIterator.html)
@@ -48,7 +48,7 @@ to the corresponding AWS API documentation.
 
 - Valid values for `iterator-type` are `:at-sequence-number`, `:after-sequence-number`, `:trim-horizon` and `:latest`.  The first two require a `:sequence-number` to be specified.
 - `stream-arn` can be obtained from `describe-stream!`, or by passing a table name `latest-stream-arn!`
-- `shard-id` is obtainable from [[hildebrand.streams.channeled]]'s `get-shards!`, or `describe-stream!`
+- `shard-id` is obtainable from [[hildebrand.streams.channeled/get-shards!|hildebrand.streams.channeled#get-shards]] or via [[describe-stream!|#describe-stream]]
 
 # [list-streams!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_ListStreams.html)
 
@@ -56,7 +56,7 @@ to the corresponding AWS API documentation.
 (list-streams! creds & [{:keys [limit table-name}])
 ```
 
- - See [[hildebrand.streams.channeled]] for a more convenient implementation
+ - See [[hildebrand.streams.channeled/list-streams!|hildebrand.streams.channeled#list-streams]] for a more convenient implementation
 
 # latest-stream-arn!
 
@@ -65,4 +65,4 @@ to the corresponding AWS API documentation.
 ```
 
  - Returns the latest stream ARN for the Dynamo table with the given name
- - Performs a `describe-table!` and returns the value of `:latest-stream-arn`
+ - Performs a [[describe-table!|#describe-table]] and returns the value of `:latest-stream-arn`
