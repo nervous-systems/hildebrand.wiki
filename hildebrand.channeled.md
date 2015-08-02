@@ -24,7 +24,7 @@ Closing the returned channel will halt any processing.
 ```clojure
 (query! creds table-name where
   {:keys [limit filter select project sort index] :as dynamo-opts}
-  & [{:keys [chan maximum] :as page-opts}])
+  & [{:keys [chan maximum close?] :as page-opts}])
 ```
 
 - `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`
@@ -89,7 +89,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (list-tables creds {:keys [limit]}
-  & [{:keys [chan maximum] :as page-opts}])
+  & [{:keys [chan maximum close?] :as page-opts}])
 ```
 
  - Returns a channel containing keyword table names
