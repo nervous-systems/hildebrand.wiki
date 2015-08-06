@@ -274,7 +274,8 @@ interpreted as a path on the same item, rather than a literal vector.
 # query-count!
 
 ```clojure
-(query-count! creds table-name where & [opts {:keys [chan close?]}])
+(query-count! creds table-name where
+  & [query-opts {:keys [chan close?]}])
 ```
 
  - Returned channel contains a single number representing the post-filter count of the query.
@@ -293,7 +294,7 @@ interpreted as a path on the same item, rather than a literal vector.
 # scan-count!
 
 ```clojure
-(scan-count! creds table-name & [opts {:keys [chan close?]}])
+(scan-count! creds table-name & [scan-opts {:keys [chan close?]}])
 ```
 
  - Returned channel contains a single number representing the post-filter count of the scan.
@@ -323,7 +324,7 @@ interpreted as a path on the same item, rather than a literal vector.
 
 ```clojure
 (batch-write-item! creds {:keys [put delete] :as write-spec}
-  & [opts {:keys [chan close?]}])
+  & [_ {:keys [chan close?]}])
 ```
 
  - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unprocesed-items` error.

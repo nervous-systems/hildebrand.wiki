@@ -63,7 +63,7 @@ to the corresponding AWS API documentation.
 # latest-stream-arn!
 
 ```clojure
-(latest-stream-arn! creds table-name & [args {:keys [chan close?]}])
+(latest-stream-arn! creds table-name & [_ {:keys [chan close?]}])
 ```
 
  - Returns the latest stream ARN for the Dynamo table with the given name
