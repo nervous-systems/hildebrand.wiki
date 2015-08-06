@@ -5,7 +5,8 @@ to the corresponding AWS API documentation.
 # [describe-stream!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_DescribeStream.html)
 
 ```clojure
-(describe-stream! creds stream-arn & [{:keys [limit]} {:keys [chan close?]}])
+(describe-stream! creds stream-arn
+  & [{:keys [limit]} {:keys [chan close?]}])
 ```
 
 - `limit` applies to the list of shards included in the response
@@ -33,7 +34,8 @@ to the corresponding AWS API documentation.
 # [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
 
 ```clojure
-(get-records! creds shard-iterator & [{:keys [limit]} {:keys [chan close?]}])
+(get-records! creds shard-iterator
+  & [{:keys [limit]} {:keys [chan close?]}])
 ```
 
  - See [[hildebrand.streams.channeled/get-records!|hildebrand.streams.channeled#get-records]] for a more convenient
