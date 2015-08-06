@@ -97,7 +97,7 @@ Below, functions corresponding to single Dynamo operations are linked to the app
 # [delete-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html)
 
 ```clojure
-(delete-table! creds table-name)
+(delete-table! creds table-name & [{:keys [chan close?]}])
 ```
 
  - Returned channel contains a map, describing the table at deletion time.
@@ -321,8 +321,10 @@ interpreted as a path on the same item, rather than a literal vector.
 
 # [batch-write-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html)
 
-`(batch-write-item! creds {:keys [put delete] :as write-spec}
-  & [opts {:keys [chan close?]}])`
+```clojure
+(batch-write-item! creds {:keys [put delete] :as write-spec}
+  & [opts {:keys [chan close?]}])
+```
 
  - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unprocesed-items` error.
  - See [[hildebrand.channeled/batching-puts|hildebrand.channeled#batching-puts]] & [[hildebrand.channeled/batching-deletes|hildebrand.channeled#batching-deletes]] for a different approach to batch writes.
