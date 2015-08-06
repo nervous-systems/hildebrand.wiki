@@ -8,16 +8,12 @@ the fundamental Dynamo operations in Hildebrand is as follows:
   [op-args {:keys [chan close?] :or {close? true} :as req-args}])
 ```
 
-`creds`, as per [Eulalie](https://github.com/nervous-systems/eulalie), is a map describing either root account credentials, or credentials identifying an IAM/instance-specific role.  A more in-depth explanation of the options is available [on the eulalie.creds page of the Eulalie wiki](https://github.com/nervous-systems/eulalie/wiki/eulalie.creds).  In the simplest case (default region, no IAM role, etc.) `creds` will contain values for `:access-key` & `:secret-key`.
-
-After `creds`, each function accepts zero or more operation-specific arguments
-(e.g. table name, key specification, etc.) in addition to the final, optional
-argument - a map of keywords to option values.
-
-`op-args` is an optional map of Dynamo operation-specific arguments which
+- `creds`, as per [Eulalie](https://github.com/nervous-systems/eulalie), is a map describing either root account credentials, or credentials identifying an IAM/instance-specific role.  A more in-depth explanation of the options is available [on the eulalie.creds page of the Eulalie wiki](https://github.com/nervous-systems/eulalie/wiki/eulalie.creds).  In the simplest case (default region, no IAM role, etc.) `creds` will contain values for `:access-key` & `:secret-key`.
+- Each function then accepts zero or more operation-specific arguments
+(e.g. table name, key specification, etc.)
+- `op-args` is an optional map of Dynamo operation-specific arguments which
 haven't been elevated into positional arguments.
-
-`chan` and `close?` are the only valid keys for the final `req-args` map.
+- `chan` and `close?` are common values in `req-args`, however request-specific Eulalie options can be placed here (`:max-retries`, etc.)
 
 If using the library with Clojure, blocking/double-bang versions of each
 `hildebrand.core` function are available, e.g. `update-item!!`, etc.
