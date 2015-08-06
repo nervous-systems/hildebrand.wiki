@@ -6,16 +6,17 @@ The general pattern for the outgoing functions is
 
 ``` clojure
 (operation! creds ... dynamo-opts
-  & [{:keys [chan maximum] :as page-opts}])
+  & [{:keys [chan close? maximum] :as page-opts}])
 ```
 
 `dynamo-opts` is operation-dependent, however its `:limit` key applies to all
 operations.  Note that following Dynamo's convention, `:limit` means
 per-fetch/page, not total.
 
-`page-opts` can be supplied with values for `:chan` (output channel) and
-`:maximum` (total number of items).  Either `:limit` or `:chan` must be supplied
-for the outgoing operations below (`query!`, `scan!` & `list-tables!`).
+`page-opts` can be supplied with values for `:chan` (output channel), `:close?`
+(close output channel on termination), and `:maximum` (total number of items).
+Either `:limit` or `:chan` must be supplied for the outgoing operations below
+(`query!`, `scan!` & `list-tables!`).
 
 Closing the returned channel will halt any processing.
 
@@ -24,7 +25,7 @@ Closing the returned channel will halt any processing.
 ```clojure
 (query! creds table-name where
   {:keys [limit filter select project sort index] :as dynamo-opts}
-  & [{:keys [chan maximum close?] :as page-opts}])
+  & [{:keys [chan close? maximum] :as page-opts}])
 ```
 
 - `where` is a map of column names to variants, e.g. `{hash-key [:= "value"] range-key [:< 6]}`
@@ -67,7 +68,7 @@ Closing the returned channel will halt any processing.
 (scan! creds table-name
   {:keys [limit filter index segment segments select project consistent]
    :as dynamo-opts}
-  & [{:keys [chan maximum] :as page-opts}])
+  & [{:keys [chan close? maximum] :as page-opts}])
 ```
 
 - Behaviour very similar to `query!`, above, with no key constraints
@@ -89,7 +90,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (list-tables creds {:keys [limit]}
-  & [{:keys [chan maximum close?] :as page-opts}])
+  & [{:keys [chan close? maximum] :as page-opts}])
 ```
 
  - Returns a channel containing keyword table names
@@ -100,7 +101,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (batching-puts creds &
-  [table {:keys [period-ms threshold in-chan error-chan]
+  [table {:keys [period-ms threshold in-chan error-chan close?]
           :as batch-opts}])
 ```
 
@@ -117,6 +118,7 @@ Closing the returned channel will halt any processing.
  - `error-chan` Error output channel, defaults to unbuffered
  - `period-ms`  The maximum interval for which to anticipate another write.  Defaults to 200ms.
  - `threshold`  Maximum batch size.  Defaults to 25, the maximum Dynamo permits in a single `batch-write-item` request
+ - `close?` Determines whether `error-chan` is closed on completion
 
 ## Examples
 
@@ -139,7 +141,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (batching-deletes creds &
-  [table {:keys [period-ms threshold in-chan error-chan]
+  [table {:keys [period-ms threshold in-chan error-chan close?]
           :as batch-opts}])
 ```
 

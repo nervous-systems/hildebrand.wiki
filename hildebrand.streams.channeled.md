@@ -12,7 +12,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (list-streams! creds {:keys [limit table-name]}
-  & [{:keys [maximum chan] :as batch-opts}])
+  & [{:keys [maximum chan close?] :as batch-opts}])
 ```
 
  - Specifying `:table-name` will confine the results to a particular table
@@ -36,7 +36,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (get-shards! creds stream-arn {:keys [limit]}
-  & [{:keys [maximum chan] :as batch-opts}])
+  & [{:keys [maximum chan close?] :as batch-opts}])
 ```
 
  - This is a version of `describe-stream!` focused on paginating the stream's shards
@@ -56,7 +56,7 @@ Closing the returned channel will halt any processing.
 
 ```clojure
 (get-records! creds stream-arn shard-id iterator-type
-  {:keys [limit sequence-number]} & [{:keys [chan] :as batch-opts}])
+  {:keys [limit sequence-number]} & [{:keys [chan close?] :as batch-opts}])
 ```
 
  - Retrieves a shard iterator and attempts to exhaust its records
