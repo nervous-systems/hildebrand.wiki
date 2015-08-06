@@ -13,7 +13,7 @@ the fundamental Dynamo operations in Hildebrand is as follows:
 (e.g. table name, key specification, etc.)
 - `op-args` is an optional map of Dynamo operation-specific arguments which
 haven't been elevated into positional arguments.
-- `chan` and `close?` are common values in `req-args`, however request-specific Eulalie options can be placed here (`:max-retries`, etc.)
+- `chan` and `close?` are the only appropriate values for `req-args`
 
 If using the library with Clojure, blocking/double-bang versions of each
 `hildebrand.core` function are available, e.g. `update-item!!`, etc.
