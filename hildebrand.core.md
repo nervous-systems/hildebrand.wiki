@@ -3,7 +3,7 @@ Below, functions corresponding to single Dynamo operations are linked to the app
 # [create-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)
 
 ```clojure
-(create-table! creds table-spec)
+(create-table! creds table-spec & [{:keys [chan close?]}])
 ```
 
 - Keys are expressed as one or two element vectors - `[hash-key]` or `[hash-key range-key]`
@@ -73,7 +73,7 @@ Below, functions corresponding to single Dynamo operations are linked to the app
 # [list-tables!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_ListTables.html)
 
 ```clojure
-(list-tables! creds & [{:keys [limit start-table]}])
+(list-tables! creds & [{:keys [limit start-table]} {:keys [chan close?]}])
 ```
 
  - See [[hildebrand.channeled/list-tables!|hildebrand.channeled#list-tables]] for a more convenient implementation
@@ -89,7 +89,7 @@ Below, functions corresponding to single Dynamo operations are linked to the app
 # [describe-table!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DescribeTable.html)
 
 ```clojure
-(describe-table! creds table-name)
+(describe-table! creds table-name & [_ {:keys [chan close?]}])
 ```
 
  - Returned channel contains a map of identical structure to the `create-table!` response
@@ -119,7 +119,8 @@ close only when the status of the table is `:active` - i.e. unlike
 ```clojure
 (update-table! creds table-name
   {:keys [indexes stream-specification attrs throughput]
-   :as update-spec})
+   :as update-spec}
+  & [{:keys [chan close?]}])
 ```
 
  - Returned channel contains a map describing the updated table
@@ -143,7 +144,8 @@ close only when the status of the table is `:active` - i.e. unlike
   creds
   table-name
   {hash-key-attr ... [range-key-attr ...]}
-  & [{:keys [consistent project]}])
+  & [{:keys [consistent project]}
+     {:keys [chan close?]}])
 ```
 
  - See [[Common Options]] for `:consistent` & `:project`
@@ -169,7 +171,8 @@ close only when the status of the table is `:active` - i.e. unlike
   creds
   table-name
   {attr ...}
-  & [{:keys [when return]}])
+  & [{:keys [when return]}
+     {:keys [chan close?]}])
 ```
 
  - Valid values for `:return` are `:none` and `:all-old`.  Default is `:none`.
@@ -196,7 +199,8 @@ close only when the status of the table is `:active` - i.e. unlike
  :hildebrand-test-table
  {hash-key-attr ... [range-key-attr ...]}
  update-map
- & [{:keys [when return]}])
+ & [{:keys [when return]}
+    {:keys [chan close?]}])
 ```
 
  - For this operation, valid `:return` values are `:all-old`, `:all-new`,
@@ -259,7 +263,8 @@ interpreted as a path on the same item, rather than a literal vector.
  creds
  table-name
  {hash-key-attr ... [range-key-attr ...]}
- & [{:keys [when return]}])
+ & [{:keys [when return]}
+    {:keys [chan close?]}])
 ```
 
  - Valid values for `:return` are `:none` and `:all-old`
@@ -269,7 +274,7 @@ interpreted as a path on the same item, rather than a literal vector.
 # query-count!
 
 ```clojure
-(query-count! creds table-name where & [opts])
+(query-count! creds table-name where & [opts {:keys [chan close?]}])
 ```
 
  - Returned channel contains a single number representing the post-filter count of the query.
@@ -288,7 +293,7 @@ interpreted as a path on the same item, rather than a literal vector.
 # scan-count!
 
 ```clojure
-(scan-count! creds table-name & [opts])
+(scan-count! creds table-name & [opts {:keys [chan close?]}])
 ```
 
  - Returned channel contains a single number representing the post-filter count of the scan.
@@ -297,7 +302,7 @@ interpreted as a path on the same item, rather than a literal vector.
 # [batch-get-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html)
 
 ```clojure
-(batch-get-item! creds table->specs)
+(batch-get-item! creds table->specs & [opts {:keys [chan close?]}])
 ```
 
  - Returned channel contains a map of table names to sequences of retrieved items.
@@ -316,7 +321,8 @@ interpreted as a path on the same item, rather than a literal vector.
 
 # [batch-write-item!](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html)
 
-`(batch-write-item! creds {:keys [put delete] :as write-spec})`
+`(batch-write-item! creds {:keys [put delete] :as write-spec}
+  & [opts {:keys [chan close?]}])`
 
  - On success, the returned channel will contain an empty map.  Failure, or partial success, will result in an `:unprocesed-items` error.
  - See [[hildebrand.channeled/batching-puts|hildebrand.channeled#batching-puts]] & [[hildebrand.channeled/batching-deletes|hildebrand.channeled#batching-deletes]] for a different approach to batch writes.

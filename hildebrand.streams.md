@@ -5,7 +5,7 @@ to the corresponding AWS API documentation.
 # [describe-stream!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_DescribeStream.html)
 
 ```clojure
-(describe-stream! creds stream-arn & [{:keys [limit}])
+(describe-stream! creds stream-arn & [{:keys [limit]} {:keys [chan close?]}])
 ```
 
 - `limit` applies to the list of shards included in the response
@@ -33,7 +33,7 @@ to the corresponding AWS API documentation.
 # [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
 
 ```clojure
-(get-records! creds shard-iterator & [{:keys [limit]})
+(get-records! creds shard-iterator & [{:keys [limit]} {:keys [chan close?]}])
 ```
 
  - See [[hildebrand.streams.channeled/get-records!|hildebrand.streams.channeled#get-records]] for a more convenient
@@ -43,7 +43,7 @@ to the corresponding AWS API documentation.
 
 ```clojure
 (get-shard-iterator! creds stream-arn shard-id iterator-type
-  & [{:keys [sequence-number]}]
+  & [{:keys [sequence-number]} {:keys [chan close?]}])
 ```
 
 - Valid values for `iterator-type` are `:at-sequence-number`, `:after-sequence-number`, `:trim-horizon` and `:latest`.  The first two require a `:sequence-number` to be specified.
@@ -53,7 +53,7 @@ to the corresponding AWS API documentation.
 # [list-streams!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_ListStreams.html)
 
 ```clojure
-(list-streams! creds & [{:keys [limit table-name}])
+(list-streams! creds & [{:keys [limit table-name]} {:keys [chan close?]}])
 ```
 
  - See [[hildebrand.streams.channeled/list-streams!|hildebrand.streams.channeled#list-streams]] for a more convenient implementation
@@ -61,7 +61,7 @@ to the corresponding AWS API documentation.
 # latest-stream-arn!
 
 ```clojure
-(latest-stream-arn! creds table-name)
+(latest-stream-arn! creds table-name & [args {:keys [chan close?]}])
 ```
 
  - Returns the latest stream ARN for the Dynamo table with the given name
