@@ -47,10 +47,10 @@ Closing the returned channel will halt any processing.
 ```clojure
 (<! (get-shards! creds stream-arn {:limit 100}))
 ;; => {:shard-id "shardId-00000001437413237519-7b034fcc",
-;;     :sequence-number-range [100000000000042013365N nil]}
+;;     :sequence-number-range [100000000000042013365N nil]
+;;     :open true]}
 ```
  - The metadata of each shard contains the keys from the associated `describe-table!` result (e.g. `:key-schema`, `:stream-status`, etc.)
-
 
 # [get-records!](http://docs.aws.amazon.com/dynamodbstreams/latest/APIReference/API_GetRecords.html)
 

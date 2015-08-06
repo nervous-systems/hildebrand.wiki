@@ -34,7 +34,7 @@ Closing the returned channel will halt any processing.
 - Either `:limit` (`dynamo-opts`) or `:chan` (`page-opts`) is required
 - Returns a channel which will receive matching items from Dynamo, `:limit` at a time, with channel consumption triggering the retrieval of further results.
 - The channel will close once the query is exhausted, or on error.  The error will be written to the channel (as an `ExceptionInfo` instance) prior to closing.
-- If only `:chan` is supplied, Dynamo's default `:limit` is *a megabyte's worth of items* at a time.
+- If only `:chan` is supplied, Dynamo's default `:limit` is *a megabyte's worth of items* at a time
 
 ## Examples
 
