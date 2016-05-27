@@ -13,7 +13,7 @@ Below, functions corresponding to single Dynamo operations are linked to the app
  - `[:keys-only]`
 - The returned channel will contain a single map representing the created
    table.
- - The `:table-status` response key can have values `:creating`, `:updating`, `:deleting` or `:active`.
+ - The `:status` response key can have values `:creating`, `:updating`, `:deleting` or `:active`.
 
 ## Examples
 
