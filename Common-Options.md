@@ -13,7 +13,7 @@ collections modified by the operation.
 
 ## `:project`
 
-Used to include a subset of an items columns in a query result, e.g. `{:project
+Used to include a subset of an item's columns in a query result, e.g. `{:project
 [:name :age]}`.
 
 ## `:return`
